@@ -1,0 +1,9 @@
+name: Test GitHub Actions
+on: [push]
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chào thế giới
+        run: echo "Xin chào! GitHub Actions đã chạy thành công."

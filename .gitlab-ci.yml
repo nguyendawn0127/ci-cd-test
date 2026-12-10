@@ -1,0 +1,13 @@
+
+image: gcc:latest
+
+
+stages:
+  - build-and-run
+
+chay_code_cpp:
+  stage: build-and-run
+  script:
+    - g++ main.cpp -o app
+    - ./app
+git

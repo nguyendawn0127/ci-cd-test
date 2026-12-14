@@ -8,20 +8,23 @@ jobs:
       - uses: actions/checkout@v4
       - run: gcc main.c -o app
       - name: Test
-        run: ./app | grep "hello world."
+        run: |
+          echo "5" | ./app | grep "Ban da nhap: 5"
       - uses: actions/upload-artifact@v4
         with:
           name: app
           path: app
+
   staging:
     needs: build
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/download-artifact@v4
-       with:
-         name: app
-     - run: chmod +x app
-     - run: ./app
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - run: chmod +x app
+      - run: echo "5" | ./app
+
   production:
     needs: staging
     runs-on: ubuntu-latest
@@ -31,4 +34,4 @@ jobs:
         with:
           name: app
       - run: chmod +x app
-      - run: ./app
+      - run: echo "5" | ./app

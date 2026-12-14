@@ -13,3 +13,12 @@ jobs:
         with:
           name: app
           path: app
+  deploy-dev:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+     - uses: actions/download-artifact@v4
+       with:
+         name: app
+     - run: chmod +x app
+     - run: ./app

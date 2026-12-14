@@ -23,7 +23,7 @@ jobs:
      - run: chmod +x app
      - run: ./app
   production:
-    needs: deploy-staging
+    needs: staging
     runs-on: ubuntu-latest
     environment: production
     steps:

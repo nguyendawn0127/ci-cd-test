@@ -1,36 +1,10 @@
-name: Quy trinh 2 giai doan (Dev - Prod)
-
-on:
-  push:
-    branches: [ "dev", "main" ]
+name: Build
+on: [push]
 
 jobs:
-  giai-doan-dev:
-    name: 1. Moi truong Dev (Build & Test)
+  build:
     runs-on: ubuntu-latest
-    environment: Development
     steps:
-      - name: Lay ma nguon
-        uses: actions/checkout@v4
-
-      - name: Bien dich va chay thu
-        run: |
-          g++ main.cpp -o app
-          echo "=== KET QUA MOI TRUONG DEV ==="
-          ./app
-
-  giai-doan-prod:
-    name: 2. Moi truong Prod (Phat hanh)
-    needs: giai-doan-dev
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: Production
-    steps:
-      - name: Lay ma nguon chuan
-        uses: actions/checkout@v4
-
-      - name: Phat hanh phien ban chinh thuc
-        run: |
-          g++ main.cpp -o app_prod
-          echo "=== DA PHAT HANH LEN PRODUCTION ==="
-          ./app_prod
+      - uses: actions/checkout@v4
+      - run: gcc main.c -o app
+      - run: ./app

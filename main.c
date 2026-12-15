@@ -7,5 +7,6 @@ int main() {
     printf("Nhap so: ");
     if (scanf("%d", &n) != 1) return 1;
     printf("Ban da nhap: %d\n", n);
+    printf("hola");
     return 0;
 }

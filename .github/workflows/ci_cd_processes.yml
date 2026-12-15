@@ -32,3 +32,12 @@ jobs:
   production:
     needs: staging
     runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - run: chmod +x app
+      - name: Deploy to PRODUCTION
+        run: |
+          echo "5" | ./app

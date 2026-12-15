@@ -2,7 +2,7 @@
 #include <string.h>
 
 int main() {
-    printf("hello wolrd.\n");
+    printf("hello world.\n");
     int n;
     printf("Nhap so: ");
     if (scanf("%d", &n) != 1) return 1;

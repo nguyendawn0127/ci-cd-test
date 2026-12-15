@@ -6,10 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: gcc main.c -o app
+      - name: Build
+        run: gcc main.c -o app
       - name: Test
-        run: |
-          echo "5" | ./app | grep "Ban da nhap: 5"
+        run: echo "5" | ./app | grep "Ban da nhap: 5"
       - uses: actions/upload-artifact@v4
         with:
           name: app
@@ -18,12 +18,14 @@ jobs:
   staging:
     needs: build
     runs-on: ubuntu-latest
+    environment: staging
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: app
       - run: chmod +x app
-      - run: echo "5" | ./app
+      - name: Deploy to STAGING
+        run: echo "5" | ./app
 
   production:
     needs: staging
@@ -34,4 +36,5 @@ jobs:
         with:
           name: app
       - run: chmod +x app
-      - run: echo "5" | ./app
+      - name: Deploy to PRODUCTION
+        run: echo "5" | ./app

@@ -10,3 +10,4 @@ int main() {
     printf("hola");
     return 0;
 }
+//san pham nay khong phai la thuoc, khong co tac dung thay the thuoc chua 

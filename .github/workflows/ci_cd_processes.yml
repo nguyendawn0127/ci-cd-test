@@ -2,6 +2,8 @@ name: Build
 on:
   push:
     branches: [main, develop, 'release/**', 'hotfix/**', 'feature/**']
+  pull_request:
+    branches: [main, develop]
 
 jobs:
   build:
@@ -20,7 +22,7 @@ jobs:
 
   staging:
     needs: build
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/heads/release/')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/heads/release/'))
     runs-on: ubuntu-latest
     environment: staging
     steps:
@@ -34,7 +36,7 @@ jobs:
 
   production:
     needs: staging
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     steps:

@@ -1,9 +1,7 @@
 name: Build
 on:
   push:
-    branches: [develop, main]
-  pull_request:
-    branches: [develop, main]
+    branches: [main, develop, 'release/**', 'hotfix/**', 'feature/**']
 
 jobs:
   build:
@@ -22,7 +20,7 @@ jobs:
 
   staging:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/heads/release/')
     runs-on: ubuntu-latest
     environment: staging
     steps:
@@ -30,11 +28,13 @@ jobs:
         with:
           name: app
       - run: chmod +x app
-      - run: echo "5" | ./app
+      - name: Deploy to STAGING
+        run: |
+          echo "5" | ./app
 
   production:
-    needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: staging
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -42,4 +42,6 @@ jobs:
         with:
           name: app
       - run: chmod +x app
-      - run: echo "5" | ./app
+      - name: Deploy to PRODUCTION
+        run: |
+          echo "5" | ./app

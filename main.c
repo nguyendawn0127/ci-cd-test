@@ -25,6 +25,7 @@ int main() {
     printf("Mang: ");
     for (int i = 0; i < so_phan_tu; i++) printf("%d ", a[i]);
     printf("\n");
+    printf("next\n");
     return 0;
 }
 //san pham nay khong phai la thuoc, khong co tac dung thay the thuoc chua benh
